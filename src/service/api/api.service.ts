@@ -2,9 +2,8 @@ import type {IGetMoviesResponse} from "../../models/api-response/IGetMoviesRespo
 import {axiosInstance} from "../axios/axios.ts";
 
 export const moviesService = {
-    getMovies: async (): Promise<IGetMoviesResponse> => {
-        const res = await axiosInstance.get<IGetMoviesResponse>('/movie/popular');
+    getMovies: async (page:number): Promise<IGetMoviesResponse> => {
+        const res = await axiosInstance.get<IGetMoviesResponse>('/movie/popular', {params: {page}});
         return res.data
-
     }
 }

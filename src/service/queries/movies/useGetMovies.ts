@@ -1,8 +1,10 @@
-import {useQuery} from "@tanstack/react-query";
+import {keepPreviousData, useQuery} from "@tanstack/react-query";
 import {moviesService} from "../../api/api.service.ts";
 
-export const useGetMovies = () => {
+export const useGetMovies = (page:number) => {
     return useQuery({
-        queryKey: ['movies'], queryFn: moviesService.getMovies
+        queryKey: ['movies', page],
+        queryFn: ()=>moviesService.getMovies(page),
+        placeholderData: keepPreviousData
     })
 }
