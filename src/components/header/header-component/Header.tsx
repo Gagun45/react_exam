@@ -1,4 +1,4 @@
-import {NavMenu} from "./nav-menu/NavMenu.tsx";
+import {NavMenu} from "../nav-menu-component/NavMenu.tsx";
 
 export const Header = () => {
     return (
