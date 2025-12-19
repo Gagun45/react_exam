@@ -1,11 +1,11 @@
 import {Outlet} from "react-router";
+import {Header} from "../components/header/Header.tsx";
 
 export const MainLayout = () => {
     return (
-        <div>
-            <header>Header</header>
-            <main>Main content</main>
-            <Outlet/>
-        </div>
+        <>
+            <Header />
+            <main><Outlet/></main>
+        </>
     );
 };
