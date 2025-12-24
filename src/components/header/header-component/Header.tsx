@@ -4,9 +4,9 @@ import {Link} from "react-router";
 export const Header = () => {
     return (
         <header className="sticky top-0 z-50 flex items-center justify-between bg-slate-900 px-6 py-4 shadow-md">
-  <span className="text-xl font-bold tracking-wide text-white">
+  <Link to={'/'} className="text-xl font-bold tracking-wide text-white">
     🎬 MovieDB
-  </span>
+  </Link>
 
             <nav className="flex items-center gap-6">
                 <Link

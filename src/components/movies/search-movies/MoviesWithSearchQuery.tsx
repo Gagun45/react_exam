@@ -8,7 +8,7 @@ export const MoviesWithSearchQuery = () => {
     const [searchParams] = useSearchParams()
     const query = searchParams.get("q") ?? '';
 
-    const {data, isLoading, isFetching, isError, error} = useGetMoviesWithSearchQuery({
+    const {data, isLoading, isError, isFetching, error} = useGetMoviesWithSearchQuery({
         page: currentPage,
         query,
     });
@@ -23,10 +23,9 @@ export const MoviesWithSearchQuery = () => {
     const isEmpty = results.length === 0;
     return (
         <>
-            <p>Total results: {total_results}</p>
-            MoviesWithSearchQuery
-            {isFetching && <div className={'inset-0 size-full bg-amber-500'}>Loading...</div>}
-            {isEmpty ? <p>No movies include <span className={'italic font-semibold'}>{query}</span> in title</p>:<MoviesContainerWithPagination movies={results} totalResults={total_results} setPage={setPage}
+            {isEmpty ?
+                <p>No movies include <span className={'italic font-semibold'}>{query}</span> in title</p>
+                :<MoviesContainerWithPagination isLoading={isFetching} movies={results} totalResults={total_results} setPage={setPage}
                                             currentPage={currentPage}
                                             totalPages={total_pages}/>}
         </>

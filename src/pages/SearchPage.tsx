@@ -2,9 +2,9 @@ import {MoviesWithSearchQuery} from "../components/movies/search-movies/MoviesWi
 
 export const SearchPage = () => {
     return (
-        <section className={'relative'}>
-            <h1>Search Page</h1>
-            <MoviesWithSearchQuery/>
+        <section>
+            <h1>Search by title</h1>
+            <MoviesWithSearchQuery />
         </section>
     );
 };

@@ -2,6 +2,7 @@ import {Pagination} from "../../pagination/Pagination.tsx";
 import type {FC} from "react";
 import type {IMovie} from "../../../models/movie/IMovie.ts";
 import {MoviesList} from "../movies-list/MoviesList.tsx";
+import {useSearchParams} from "react-router";
 
 type Props = {
     movies: IMovie[]
@@ -14,13 +15,14 @@ type Props = {
 
 export const MoviesContainerWithPagination: FC<Props> =
     ({movies, totalPages, totalResults, setPage, currentPage, isLoading}) => {
-
+    const [searchParams] = useSearchParams()
+    const query = searchParams.get('q')?.trim()
     return (
         <div className="bg-slate-900 rounded-md p-6">
 
             {/* Movies header */}
             <p className="mb-4 text-slate-200 font-medium">
-                Total results: {totalResults}
+                {query ? `Total results that include '${query}': `:'Total results: '} {totalResults}
             </p>
 
             {/* Movies list */}
@@ -34,7 +36,6 @@ export const MoviesContainerWithPagination: FC<Props> =
                     </div>
                 )}
                 <MoviesList movies={movies}/>
-
             </div>
 
             {/* Pagination */}

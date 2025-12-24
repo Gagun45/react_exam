@@ -23,7 +23,6 @@ export const MoviesWithGenres = () => {
     const isEmpty = results.length === 0;
     return (
         <>
-
             {/* Genre filters */}
             <div className="mb-4">
                 <GenresFilterComponent />
