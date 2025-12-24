@@ -8,22 +8,43 @@ type Props = {
     totalPages: number;
     setPage: (page: number) => void;
     currentPage: number;
-    totalResults: number
+    totalResults: number;
+    isLoading?: boolean;
 }
 
-export const MoviesContainerWithPagination:FC<Props> = ({ movies,totalPages, totalResults,setPage, currentPage}) => {
+export const MoviesContainerWithPagination: FC<Props> =
+    ({movies, totalPages, totalResults, setPage, currentPage, isLoading}) => {
 
     return (
-        <div>
-            movies component
-            <p>Total results: {totalResults}</p>
-            <MoviesList movies={movies}/>
-            {/*{isFetching && <p className='bg-slate-900 text-red-400'>LOADING NEW PAGE</p>}*/}
-            <Pagination
-                page={currentPage}
-                totalPages={totalPages}
-                onPageChange={setPage}
-            />
+        <div className="bg-slate-900 rounded-md p-6">
+
+            {/* Movies header */}
+            <p className="mb-4 text-slate-200 font-medium">
+                Total results: {totalResults}
+            </p>
+
+            {/* Movies list */}
+            <div className={'relative'}>
+                {isLoading && (
+                    <div
+                        className="absolute inset-0 opacity-45 z-10 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm">
+                        <div className="text-white font-bold text-lg animate-pulse">
+                            Loading...
+                        </div>
+                    </div>
+                )}
+                <MoviesList movies={movies}/>
+
+            </div>
+
+            {/* Pagination */}
+            <div className="mt-6">
+                <Pagination
+                    page={currentPage}
+                    totalPages={totalPages}
+                    onPageChange={setPage}
+                />
+            </div>
         </div>
     );
 };

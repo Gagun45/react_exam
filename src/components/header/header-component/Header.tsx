@@ -1,10 +1,23 @@
-import {NavMenu} from "../nav-menu-component/NavMenu.tsx";
+import {SearchForm} from "../search-form/SearchForm.tsx";
+import {Link} from "react-router";
 
 export const Header = () => {
     return (
-        <header>
-            <span>Logo</span>
-            <NavMenu/>
+        <header className="sticky top-0 z-50 flex items-center justify-between bg-slate-900 px-6 py-4 shadow-md">
+  <span className="text-xl font-bold tracking-wide text-white">
+    🎬 MovieDB
+  </span>
+
+            <nav className="flex items-center gap-6">
+                <Link
+                    to="genres"
+                    className="text-slate-300 transition hover:text-white"
+                >
+                    Genres
+                </Link>
+
+                <SearchForm />
+            </nav>
         </header>
     );
 };

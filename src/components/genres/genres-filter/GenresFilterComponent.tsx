@@ -7,16 +7,22 @@ export const GenresFilterComponent = () => {
     const {selectedGenres,toggleGenre, clearGenres} = useGenresFilter()
     if (!genres) return null
     return (
-        <div className="bg-sky-700">
-            {genres.map(genre =>
+        <div className="flex flex-wrap items-center gap-2 bg-sky-700 p-4 rounded-md">
+            {genres.map(genre => (
                 <GenreBadge
                     key={genre.id}
                     genre={genre}
                     active={selectedGenres.includes(genre.id)}
                     onToggle={toggleGenre}
                 />
-            )}
-            <button onClick={clearGenres}>Clear all</button>
+            ))}
+
+            <button
+                onClick={clearGenres}
+                className="ml-auto px-3 py-1 rounded bg-red-500 text-white text-sm font-medium hover:bg-red-400 transition"
+            >
+                Clear all
+            </button>
         </div>
     );
 };
