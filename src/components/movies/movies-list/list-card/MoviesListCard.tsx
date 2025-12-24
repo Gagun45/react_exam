@@ -1,5 +1,5 @@
 import type {FC} from "react";
-import type {IMovie} from "../../../../models/movies/IMovie.ts";
+import type {IMovie} from "../../../../models/movie/IMovie.ts";
 
 type Props = { movie: IMovie };
 export const MoviesListCard: FC<Props> = ({movie}) => {

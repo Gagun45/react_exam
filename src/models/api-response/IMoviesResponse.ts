@@ -1,6 +1,6 @@
-import type {IMovie} from "../movies/IMovie.ts";
+import type {IMovie} from "../movie/IMovie.ts";
 
-export interface IGetMoviesResponse {
+export interface IMoviesResponse {
     page: number;
     results: IMovie[];
     total_pages: number;

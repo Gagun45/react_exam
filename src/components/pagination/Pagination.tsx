@@ -3,15 +3,18 @@ import type {FC} from "react";
 type PaginationProps = {
     page: number;
     totalPages: number;
-    onPrev: () => void;
-    onNext: () => void;
+    onPageChange: (page: number) => void;
     isLoading?: boolean;
 };
 
-export const Pagination:FC<PaginationProps> = ({isLoading,onNext,onPrev,totalPages,page}) => {
+export const Pagination:FC<PaginationProps> = ({isLoading,onPageChange,totalPages,page}) => {
+
+    const onPrev = () => onPageChange(page-1)
+    const onNext = () => onPageChange(page+1)
+
     return (
         <div>
-            <button onClick={onPrev} disabled={page <= 1 || isLoading}>
+            <button onClick={onPrev} disabled={page === 1 || isLoading}>
                 Prev
             </button>
 

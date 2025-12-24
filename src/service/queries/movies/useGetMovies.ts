@@ -4,7 +4,7 @@ import {moviesService} from "../../api/api.service.ts";
 export const useGetMovies = (page:number) => {
     return useQuery({
         queryKey: ['movies', page],
-        queryFn: ()=>moviesService.getMovies(page),
+        queryFn: ()=>moviesService.getMoviesWithGenres(page),
         placeholderData: keepPreviousData
     })
 }

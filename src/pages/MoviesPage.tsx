@@ -1,4 +1,4 @@
-import {Movies} from "../components/movies/movies-component/Movies.tsx";
+import {Movies} from "../components/movies/movies-container/Movies.tsx";
 
 export const MoviesPage = () => {
     return (
