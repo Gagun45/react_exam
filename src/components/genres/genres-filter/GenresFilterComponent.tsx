@@ -2,7 +2,7 @@ import {useGetGenres} from "../../../service/queries/genres/useGetGenres.ts";
 import {useGenresFilter} from "../../../hooks/useGenresFilter.ts";
 import {GenreBadge} from "../genre-badge/GenreBadge.tsx";
 
-export const GenresComponent = () => {
+export const GenresFilterComponent = () => {
     const {data:genres} = useGetGenres()
     const {selectedGenres,toggleGenre} = useGenresFilter()
     if (!genres) return null

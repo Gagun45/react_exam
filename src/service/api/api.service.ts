@@ -5,12 +5,21 @@ import type {IGenre} from "../../models/genre/IGenre.ts";
 
 export const moviesService = {
     getMoviesWithGenres: async (page: number, genres: number[]): Promise<IMoviesResponse> => {
-        const params = new URLSearchParams();
-        params.set('page', page.toString());
+        const params = new URLSearchParams({
+            page: page.toString(),
+        });
         if (genres.length > 0) {
             params.set('with_genres', genres.join(','))
         }
         const res = await axiosInstance.get<IMoviesResponse>('/discover/movie', {params});
+        return res.data
+    },
+    getMoviesWithSearchQuery: async (page: number, query: string): Promise<IMoviesResponse> => {
+        const params = new URLSearchParams({
+            page: page.toString(),
+            query,
+        })
+        const res = await axiosInstance.get<IMoviesResponse>('/search/movie', {params});
         return res.data
     }
 }
