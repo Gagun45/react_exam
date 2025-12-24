@@ -1,11 +1,16 @@
 import {keepPreviousData, useQuery} from "@tanstack/react-query";
 import {moviesService} from "../../api/api.service.ts";
 
-export const useGetMoviesWithSearchQuery = ({page, query, enabled = true}: {page: number, query: string, enabled?: boolean}) => {
+export const useGetMoviesWithSearchQuery = ({page, query}: { page: number, query: string }) => {
+
+    const hasQuery = query.trim().length > 0;
+
     return useQuery({
-        queryKey: ['movies', page, query],
-        queryFn: ()=>moviesService.getMoviesWithSearchQuery(page, query),
+        queryKey: hasQuery ?
+            ['movies', 'search', page, query] : ['movies', 'discover', page],
+        queryFn: () =>
+            hasQuery ? moviesService.getMoviesWithSearchQuery(page, query) :
+                moviesService.getMoviesWithEmptySearchQuery(page),
         placeholderData: keepPreviousData,
-        enabled,
     })
 }

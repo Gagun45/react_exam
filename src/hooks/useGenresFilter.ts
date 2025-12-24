@@ -14,19 +14,26 @@ export const useGenresFilter = () => {
     const toggleGenre = (genreId: number) => {
         setSearchParams(prev => {
             const params = new URLSearchParams(prev)
-            if (selectedGenres.includes(genreId)) {
-                selectedGenres.filter(id => id !== genreId);
-            } else {
-                selectedGenres.push(genreId);
-            }
-            if (selectedGenres.length === 0) {
+            const nextGenres = selectedGenres.includes(genreId)
+            ? selectedGenres.filter(id => id !== genreId)
+                : [...selectedGenres, genreId];
+
+            if (nextGenres.length === 0) {
                 params.delete('genres')
             } else {
-                params.set('genres', [...selectedGenres].join(","))
+                params.set('genres', nextGenres.join(","))
             }
             params.delete('page')
             return params
         })
     }
-    return {selectedGenres, toggleGenre}
+    const clearGenres = () => {
+        setSearchParams(prev=>{
+            const params = new URLSearchParams(prev)
+            params.delete('genres')
+            params.delete('page')
+            return params
+        })
+    }
+    return {selectedGenres, toggleGenre, clearGenres}
 }

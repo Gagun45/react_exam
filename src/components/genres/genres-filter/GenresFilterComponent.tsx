@@ -4,7 +4,7 @@ import {GenreBadge} from "../genre-badge/GenreBadge.tsx";
 
 export const GenresFilterComponent = () => {
     const {data:genres} = useGetGenres()
-    const {selectedGenres,toggleGenre} = useGenresFilter()
+    const {selectedGenres,toggleGenre, clearGenres} = useGenresFilter()
     if (!genres) return null
     return (
         <div className="bg-sky-700">
@@ -16,7 +16,7 @@ export const GenresFilterComponent = () => {
                     onToggle={toggleGenre}
                 />
             )}
-            genres filter
+            <button onClick={clearGenres}>Clear all</button>
         </div>
     );
 };

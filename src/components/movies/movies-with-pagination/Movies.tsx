@@ -8,14 +8,15 @@ type Props = {
     totalPages: number;
     setPage: (page: number) => void;
     currentPage: number;
+    totalResults: number
 }
 
-export const MoviesContainerWithPagination:FC<Props> = ({ movies,totalPages,setPage, currentPage}) => {
+export const MoviesContainerWithPagination:FC<Props> = ({ movies,totalPages, totalResults,setPage, currentPage}) => {
 
     return (
         <div>
             movies component
-
+            <p>Total results: {totalResults}</p>
             <MoviesList movies={movies}/>
             {/*{isFetching && <p className='bg-slate-900 text-red-400'>LOADING NEW PAGE</p>}*/}
             <Pagination

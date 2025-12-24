@@ -19,13 +19,18 @@ export const MoviesWithGenres = () => {
         return <div>Something went wrong</div>
     }
 
-    const {results, total_pages} = data
+    const {results, total_pages, total_results} = data
+    const isEmpty = results.length === 0;
     return (
         <>
+
             {isFetching && <div className={'inset-0 size-full bg-amber-500'}>Loading...</div>}
             <GenresFilterComponent/>
-            <MoviesContainerWithPagination movies={results} setPage={setPage} currentPage={currentPage}
-                                           totalPages={total_pages}/>
+            {isEmpty ? <p>No movies match selected genres</p> :
+                <MoviesContainerWithPagination totalResults={total_results} movies={results} setPage={setPage}
+                                               currentPage={currentPage}
+                                               totalPages={total_pages}/>}
+
         </>
     );
 };

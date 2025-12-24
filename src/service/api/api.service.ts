@@ -21,6 +21,13 @@ export const moviesService = {
         })
         const res = await axiosInstance.get<IMoviesResponse>('/search/movie', {params});
         return res.data
+    },
+    getMoviesWithEmptySearchQuery: async (page: number): Promise<IMoviesResponse> => {
+        const params = new URLSearchParams({
+            page: page.toString(),
+        })
+        const res = await axiosInstance.get<IMoviesResponse>('/discover/movie', {params});
+        return res.data
     }
 }
 
