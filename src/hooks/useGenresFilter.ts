@@ -1,26 +1,28 @@
 import {useSearchParams} from "react-router";
 
 export const useGenresFilter = () => {
-    console.log('genresfilter');
     const [searchParams, setSearchParams] = useSearchParams();
-    const selectedGenres = searchParams
+
+    //genres url param convert to array w/o duplicates and w ids > 0
+    const selectedGenres = Array.from(new Set(searchParams
         .get('genres')
         ?.split(',')
         .map(Number)
-        .filter(id => Number.isInteger(id)) ?? [];
+        .filter(id => Number.isInteger(id)&&id>0) ?? []));
+
+
     const toggleGenre = (genreId: number) => {
-        setSearchParams(prev=>{
+        setSearchParams(prev => {
             const params = new URLSearchParams(prev)
-            const set = new Set(selectedGenres)
-            if (set.has(genreId)) {
-                set.delete(genreId)
+            if (selectedGenres.includes(genreId)) {
+                selectedGenres.filter(id => id !== genreId);
             } else {
-                set.add(genreId)
+                selectedGenres.push(genreId);
             }
-            if (set.size===0) {
+            if (selectedGenres.length === 0) {
                 params.delete('genres')
             } else {
-                params.set('genres', [...set].join(","))
+                params.set('genres', [...selectedGenres].join(","))
             }
             params.delete('page')
             return params

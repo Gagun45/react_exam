@@ -1,15 +1,14 @@
 import {MoviesContainerWithPagination} from "../components/movies/movies-container/Movies.tsx";
-import {useGetMovies} from "../service/queries/movies/useGetMovies.ts";
 import {usePagination} from "../hooks/usePagination.tsx";
-import {GenresFilter} from "../components/genres/GenresFilter.tsx";
+import {GenresComponent} from "../components/genres/genres-component/GenresComponent.tsx";
 import {useGenresFilter} from "../hooks/useGenresFilter.ts";
+import {useGetMoviesWithGenres} from "../service/queries/movies/useGetMovies.ts";
 
 export const GenresPage = () => {
     const {setPage,currentPage} = usePagination()
     const {selectedGenres} = useGenresFilter()
-    console.log(selectedGenres);
 
-    const {data, isLoading, isError, error} = useGetMovies({page: currentPage, genres: selectedGenres});
+    const {data, isLoading, isFetching, isError, error} = useGetMoviesWithGenres({page: currentPage, genres: selectedGenres});
 
     if (isLoading) return <div>Loading...</div>
     if (isError || !data) {
@@ -20,9 +19,10 @@ export const GenresPage = () => {
     const {results, total_pages} = data
 
     return (
-        <section>
+        <section className={'relative'}>
+            {isFetching && <div className={'inset-0 size-full bg-amber-500'}>Loading...</div> }
             <h1>Genres Page</h1>
-            <GenresFilter/>
+            <GenresComponent/>
             <MoviesContainerWithPagination movies={results} setPage={setPage} currentPage={currentPage} totalPages={total_pages}/>
         </section>
     );
