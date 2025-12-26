@@ -20,14 +20,10 @@ export const MoviesWithSearchQuery = () => {
     }
 
     const {results, total_pages, total_results} = data
-    const isEmpty = results.length === 0;
     return (
-        <>
-            {isEmpty ?
-                <p>No movies include <span className={'italic font-semibold'}>{query}</span> in title</p>
-                :<MoviesContainerWithPagination isLoading={isFetching} movies={results} totalResults={total_results} setPage={setPage}
-                                            currentPage={currentPage}
-                                            totalPages={total_pages}/>}
-        </>
+        <MoviesContainerWithPagination isLoading={isFetching} movies={results} totalResults={total_results}
+                                       setPage={setPage}
+                                       currentPage={currentPage}
+                                       totalPages={total_pages}/>
     );
 };

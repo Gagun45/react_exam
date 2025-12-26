@@ -20,29 +20,21 @@ export const MoviesWithGenres = () => {
     }
 
     const {results, total_pages, total_results} = data
-    const isEmpty = results.length === 0;
     return (
         <>
             {/* Genre filters */}
             <div className="mb-4">
-                <GenresFilterComponent />
+                <GenresFilterComponent/>
             </div>
 
-            {/* Movies list or empty state */}
-            {isEmpty ? (
-                <p className="text-center text-slate-300 mt-8">
-                    No movies match selected genres
-                </p>
-            ) : (
-                <MoviesContainerWithPagination
-                    isLoading={isFetching}
-                    totalResults={total_results}
-                    movies={results}
-                    setPage={setPage}
-                    currentPage={currentPage}
-                    totalPages={total_pages}
-                />
-            )}
+            <MoviesContainerWithPagination
+                isLoading={isFetching}
+                totalResults={total_results}
+                movies={results}
+                setPage={setPage}
+                currentPage={currentPage}
+                totalPages={total_pages}
+            />
         </>
 
     );
