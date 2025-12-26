@@ -4,7 +4,7 @@ export const useGenresFilter = () => {
     const [searchParams, setSearchParams] = useSearchParams();
 
     const rawIds = searchParams.get('genres')?.split(',') || []
-    //genres-filter url param convert to array w/o duplicates and including only existing ids
+    //genres-filter url param convert to array w/o duplicates and including only integer id>0
     const selectedGenres = Array.from(new Set(
         rawIds
         .map(Number)
