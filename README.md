@@ -28,7 +28,10 @@ Supports search, genre filtering, and pagination. Built with React Router and Re
 ## Installation
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Gagun45/react_exam.git
 cd react_exam
 npm install
+npm run dev
 ```
+Open http://localhost:5173
+in your browser.
