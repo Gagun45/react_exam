@@ -3,6 +3,7 @@ import type {IMoviesResponse} from "../../models/api-response/IMoviesResponse.ts
 import type {IGenresResponse} from "../../models/api-response/IGenresResponse.ts";
 import type {IGenre} from "../../models/genre/IGenre.ts";
 import {baseUrls} from "../../constants/baseUrls.ts";
+import type {IMovieDetails} from "../../models/movie/IMovieDetails.ts";
 
 export const moviesService = {
     getMoviesWithGenres: async (page: number, genres: number[]): Promise<IMoviesResponse> => {
@@ -28,6 +29,10 @@ export const moviesService = {
             page: page.toString(),
         })
         const res = await axiosInstance.get<IMoviesResponse>(baseUrls.movies.discover, {params});
+        return res.data
+    },
+    getMovieDetails: async (movieId: number): Promise<IMovieDetails> => {
+        const res = await axiosInstance.get<IMovieDetails>(baseUrls.movies.movieDetails+'/'+movieId);
         return res.data
     }
 }
