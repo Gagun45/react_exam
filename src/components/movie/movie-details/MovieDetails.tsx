@@ -1,6 +1,6 @@
 import type {FC} from "react";
 import {PosterPreview} from "../../movies/movies-list/list-card/poster/PosterPreview.tsx";
-import {MovieDetailsGenreBadge} from "../details-genre-badge/MovieDetailsGenreBadge.tsx";
+import {MovieDetailsGenreBadge} from "./details-genre-badge/MovieDetailsGenreBadge.tsx";
 import type {IMovieWithDetails} from "../../../models/movie/IMovieDetails.ts";
 
 type Props = { movie: IMovieWithDetails };
