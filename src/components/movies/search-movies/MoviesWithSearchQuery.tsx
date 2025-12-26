@@ -1,4 +1,4 @@
-import {MoviesContainerWithPagination} from "../movies-with-pagination/Movies.tsx";
+import {MoviesContainerWithPagination} from "../movies-with-pagination/MoviesContainerWithPagination.tsx";
 import {usePagination} from "../../../hooks/usePagination.ts";
 import {useSearchParams} from "react-router";
 import {useGetMoviesWithSearchQuery} from "../../../service/queries/movies/useGetMoviesWithSearchQuery.ts";

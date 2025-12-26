@@ -7,7 +7,7 @@ export const useGetMoviesWithSearchQuery = ({page, query}: { page: number, query
 
     return useQuery({
         queryKey: hasQuery ?
-            ['movies', 'search', page, query] : ['movies', 'discover', page],
+            ['movies', 'search', page, query] : ['movies', 'discover', page, []],
         queryFn: () =>
             hasQuery ? moviesService.getMoviesWithSearchQuery(page, query) :
                 moviesService.getMoviesWithEmptySearchQuery(page),

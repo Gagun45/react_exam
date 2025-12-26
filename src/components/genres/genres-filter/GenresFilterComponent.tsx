@@ -3,9 +3,10 @@ import {useGenresFilter} from "../../../hooks/useGenresFilter.ts";
 import {GenreBadge} from "../genre-badge/GenreBadge.tsx";
 
 export const GenresFilterComponent = () => {
-    const {data:genres} = useGetGenres()
+    const {data:genres, isLoading} = useGetGenres()
     const {selectedGenres,toggleGenre, clearGenres} = useGenresFilter()
-    if (!genres) return null
+    if (isLoading) return <div>Loading genres...</div>
+    if (!genres) return <div>Something went wrong</div>
     return (
         <div className="flex flex-wrap items-center gap-2 bg-sky-700 p-4 rounded-md">
             {genres.map(genre => (
