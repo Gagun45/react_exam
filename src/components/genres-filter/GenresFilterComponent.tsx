@@ -8,7 +8,7 @@ export const GenresFilterComponent = () => {
     if (isLoading) return <div>Loading genres...</div>
     if (!genres) return <div>Failed to load genres</div>
     return (
-        <div className="flex flex-wrap items-center gap-2 bg-sky-700 p-4 rounded-md">
+        <div className="flex flex-wrap items-center gap-2 bg-slate-800 p-4 rounded-md">
             {genres.map(genre => (
                 <GenreFilterBadge
                     key={genre.id}

@@ -1,4 +1,4 @@
-import {MovieDetails} from "../components/movie-details/MovieDetails.tsx";
+import {Movie} from "../components/movie/Movie.tsx";
 import {useParams} from "react-router";
 
 export const MoviePage = () => {
@@ -12,7 +12,7 @@ export const MoviePage = () => {
     )
     return (
         <section>
-            <MovieDetails id={movieId}/>
+            <Movie id={movieId}/>
         </section>
     );
 };

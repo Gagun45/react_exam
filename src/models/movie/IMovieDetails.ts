@@ -1,15 +1,55 @@
-export interface IMovieDetails {
-    id: number;
-    title: string;
-    original_title: string;
-    overview: string | null;
-    release_date: string;
-    runtime: number | null;
-    genres: { id: number; name: string }[];
-    poster_path: string | null;
+import type {IGenre} from "../genre/IGenre.ts";
+
+export interface IMovieWithDetails {
+    adult: boolean;
     backdrop_path: string | null;
+    belongs_to_collection: BelongsToCollection | null;
+    budget: number;
+    genres: IGenre[];
+    homepage: string | null;
+    id: number;
+    imdb_id: string | null;
+    origin_country: string[];
+    original_language: string;
+    original_title: string;
+    overview: string;
+    popularity: number;
+    poster_path: string | null;
+    production_companies: ProductionCompany[];
+    production_countries: ProductionCountry[];
+    release_date: string;
+    revenue: number;
+    runtime: number | null;
+    spoken_languages: SpokenLanguage[];
+    status: string;
+    tagline: string | null;
+    title: string;
+    video: boolean;
     vote_average: number;
     vote_count: number;
-    homepage: string | null;
-    imdb_id: string | null;
+}
+
+interface ProductionCompany {
+    id: number;
+    logo_path: string | null;
+    name: string;
+    origin_country: string;
+}
+
+interface ProductionCountry {
+    iso_3166_1: string;
+    name: string;
+}
+
+interface SpokenLanguage {
+    english_name: string;
+    iso_639_1: string;
+    name: string;
+}
+
+interface BelongsToCollection {
+    id: number;
+    name: string;
+    poster_path: string | null;
+    backdrop_path: string | null;
 }

@@ -4,17 +4,17 @@ import {useNavigate, useSearchParams} from "react-router";
 export const SearchForm = () => {
     const [query, setQuery] = useState('');
     const [searchParams] = useSearchParams()
+    const navigate = useNavigate();
 
     const urlQuery = searchParams.get("q") ?? '';
     useEffect(() => {
         setQuery(urlQuery.trim());
     },[urlQuery])
 
-    const navigate = useNavigate();
     const handleSearch = (e: FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        const queryParam = query.trim() ? `?q=${query.trim()}` : '';
-        navigate(`/search${queryParam}`);
+        e.preventDefault()
+        const trimmed = query.trim()
+        navigate(trimmed ? `/search?q=${trimmed}` : '/search')
     }
     return (
         <form

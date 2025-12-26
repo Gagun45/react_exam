@@ -1,15 +1,10 @@
 import {useSearchParams} from "react-router";
+import {parseGenres} from "../utils/helper.ts";
 
 export const useGenresFilter = () => {
     const [searchParams, setSearchParams] = useSearchParams();
 
-    const rawIds = searchParams.get('genres')?.split(',') || []
-    //genres-filter url param convert to array w/o duplicates and including only integer id>0
-    const selectedGenres = Array.from(new Set(
-        rawIds
-        .map(Number)
-        .filter(id => Number.isInteger(id) && id > 0) ?? []));
-
+    const selectedGenres = parseGenres(searchParams);
 
     const toggleGenre = (genreId: number) => {
         setSearchParams(prev => {

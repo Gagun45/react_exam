@@ -16,7 +16,7 @@ export const GenreFilterBadge: FC<Props> = ({genre}) => {
         <button
             onClick={onToggle}
             className={`px-3 py-1 rounded-full text-sm font-medium transition-colors duration-200
-    ${isActive ? 'bg-white text-sky-700' : 'bg-sky-500 text-white hover:bg-sky-600'}`}
+    ${isActive ? 'bg-white text-sky-700' : 'bg-sky-800 text-white hover:bg-sky-600'}`}
         >
             {genre.name}
         </button>
