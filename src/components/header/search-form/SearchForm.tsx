@@ -13,7 +13,7 @@ export const SearchForm = () => {
     const navigate = useNavigate();
     const handleSearch = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        const queryParam = query.trim() ? `?q=${query}` : '';
+        const queryParam = query.trim() ? `?q=${query.trim()}` : '';
         navigate(`/search${queryParam}`);
     }
     return (

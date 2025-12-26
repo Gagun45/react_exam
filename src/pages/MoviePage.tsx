@@ -3,9 +3,13 @@ import {useParams} from "react-router";
 
 export const MoviePage = () => {
     const {id} = useParams()
-    if (!id) return <section>Enter movie id</section>
     const movieId = Number(id)
-    if (isNaN(movieId)) return <section>Invalid movie ID</section>;
+    if (isNaN(movieId)) return (
+        <section>
+            <p>Invalid movie ID
+            </p>
+        </section>
+    )
     return (
         <section>
             <MovieDetails id={movieId}/>
