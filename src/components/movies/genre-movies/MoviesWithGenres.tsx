@@ -2,7 +2,7 @@ import {MoviesContainerWithPagination} from "../movies-with-pagination/MoviesCon
 import {useGetMoviesWithGenres} from "../../../service/queries/movies/useGetMoviesWithGenres.ts";
 import {usePagination} from "../../../hooks/usePagination.ts";
 import {useGenresFilter} from "../../../hooks/useGenresFilter.ts";
-import {GenresFilterComponent} from "../../genres/genres-filter/GenresFilterComponent.tsx";
+import {GenresFilterComponent} from "../../genres-filter/GenresFilterComponent.tsx";
 
 export const MoviesWithGenres = () => {
     const {setPage, currentPage} = usePagination()

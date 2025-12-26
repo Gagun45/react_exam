@@ -1,20 +1,18 @@
-import {useGetGenres} from "../../../service/queries/genres/useGetGenres.ts";
-import {useGenresFilter} from "../../../hooks/useGenresFilter.ts";
-import {GenreBadge} from "../genre-badge/GenreBadge.tsx";
+import {useGetGenres} from "../../service/queries/genres/useGetGenres.ts";
+import {useGenresFilter} from "../../hooks/useGenresFilter.ts";
+import {GenreFilterBadge} from "./genre-badge/GenreFilterBadge.tsx";
 
 export const GenresFilterComponent = () => {
     const {data:genres, isLoading} = useGetGenres()
-    const {selectedGenres,toggleGenre, clearGenres} = useGenresFilter()
+    const {clearGenres} = useGenresFilter()
     if (isLoading) return <div>Loading genres...</div>
     if (!genres) return <div>Something went wrong</div>
     return (
         <div className="flex flex-wrap items-center gap-2 bg-sky-700 p-4 rounded-md">
             {genres.map(genre => (
-                <GenreBadge
+                <GenreFilterBadge
                     key={genre.id}
                     genre={genre}
-                    active={selectedGenres.includes(genre.id)}
-                    onToggle={toggleGenre}
                 />
             ))}
 

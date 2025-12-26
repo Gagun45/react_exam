@@ -1,4 +1,4 @@
-import {SearchForm} from "../search-form/SearchForm.tsx";
+import {SearchForm} from "./search-form/SearchForm.tsx";
 import {Link} from "react-router";
 
 export const Header = () => {
